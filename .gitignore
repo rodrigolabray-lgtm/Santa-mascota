@@ -1,0 +1,5 @@
+.env
+.env.*
+*.private.json
+*.env
+*.env.*
