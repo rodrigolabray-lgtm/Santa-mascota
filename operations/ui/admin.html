@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es-CL">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Operaciones · Santa Mascota</title
+  ><link rel="stylesheet" href="/panel.css" />
+  <header>
+    <div>
+      <small>SANTA MASCOTA</small>
+      <h1>Operaciones</h1>
+    </div>
+    <a href="/">Ver tienda ↗</a>
+  </header>
+  <main>
+    <p class="tag">Simulación · Compras y pagos desactivados</p>
+    <form id="login">
+      <h2>Acceso privado</h2>
+      <label
+        >Clave de administración<input
+          required
+          type="password"
+          autocomplete="current-password"
+          name="token" /></label
+      ><button>Entrar</button>
+    </form>
+    <div id="workspace" hidden>
+      <nav></nav>
+      <div id="summary"></div>
+      <section></section>
+    </div>
+    <p role="status" id="notice"></p>
+  </main>
+  <script src="/panel.js"></script>
+</html>

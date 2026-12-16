@@ -3,3 +3,5 @@
 *.private.json
 *.env
 *.env.*
+node_modules/
+*.log

@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #071827;
+  color: #eff8ff;
+  margin: auto;
+  padding: 20px;
+  max-width: 1120px;
+  font: 16px/1.45 system-ui;
+}
+header,
+nav,
+#summary,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+}
+a,
+small,
+strong {
+  color: #75d8fa;
+}
+small {
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0.5rem 0;
+  overflow-wrap: anywhere;
+}
+h1 {
+  font-size: clamp(24px, 5vw, 38px);
+  letter-spacing: -0.04em;
+}
+.tag {
+  color: #ffc083;
+  margin: 8px 0 22px;
+}
+nav {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #25415a;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  min-height: 44px;
+  border: 1px solid #406078;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: #10293d;
+  color: inherit;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-weight: 650;
+}
+button:hover,
+button.active,
+form button:not([type="button"]) {
+  background: #ffaf60;
+  color: #112132;
+  border-color: transparent;
+}
+button:disabled {
+  opacity: 0.5;
+}
+form,
+article,
+#summary p {
+  background: #10283b;
+  border: 1px solid #224157;
+  padding: 16px;
+  border-radius: 16px;
+  margin: 10px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  align-items: end;
+  gap: 14px;
+}
+form h2,
+form p {
+  grid-column: 1/-1;
+}
+label {
+  color: #c6dcea;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+input,
+select,
+textarea {
+  background: #071827;
+  width: 100%;
+  color: white;
+}
+input[type="checkbox"] {
+  width: 24px;
+  min-height: 24px;
+  accent-color: #ffaf60;
+}
+#summary p {
+  flex: 1 1 140px;
+}
+#summary strong {
+  display: block;
+  font-size: 1.35rem;
+}
+article button {
+  margin: 5px 8px 0 0;
+}
+#notice:not(:empty) {
+  position: sticky;
+  bottom: 10px;
+  background: #ffdfb7;
+  color: #142538;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 26px #0006;
+  white-space: pre-line;
+}
+#login {
+  max-width: 440px;
+  margin: 10vh auto;
+  grid-template-columns: 1fr;
+}
+[hidden] {
+  display: none !important;
+}

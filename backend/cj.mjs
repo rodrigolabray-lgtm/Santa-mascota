@@ -16,7 +16,7 @@ function money(value) {
   return Number(value)
 }
 
-export async function inspectCatalog(apiKey, request = fetch, pause = sleep) {
+export async function inspectCatalog(apiKey, request = fetch, pause = sleep, catalog = references) {
   if (!apiKey?.trim()) throw new Error('Falta el secreto CJ_API_KEY')
   let token
   async function call(path, query = {}, body) {
@@ -45,7 +45,7 @@ export async function inspectCatalog(apiKey, request = fetch, pause = sleep) {
   check(typeof token === 'string' && token.trim())
 
   const results = []
-  for (const {name, pid, sku, color} of references) {
+  for (const {name, pid, sku, color} of catalog) {
     const samples = []
     const group = {name, samples}
     results.push(group)
