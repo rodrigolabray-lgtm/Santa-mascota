@@ -9,7 +9,25 @@ async function verifyCJ(){
  const data=await response.json();
  cjStatus=response.ok&&data.code===200&&data.result===true&&typeof data.data?.accessToken==='string'&&data.data.accessToken.length>0?'authenticated':'rejected';
  console.log('CJ authentication status:',cjStatus);
+ if(cjStatus==='authenticated') await discoverCandidates(data.data.accessToken);
  } catch {cjStatus='unavailable';console.log('CJ authentication unavailable');}
+}
+async function discoverCandidates(token){
+ const queries=[['Santa Hunt','cat laser toy'],['Santa Fetch','automatic dog ball launcher'],['Santa Motion','automatic rolling pet ball']];
+ for(const [name,keyword] of queries){
+  try{
+   await new Promise(r=>setTimeout(r,1500));
+   const url=new URL('https://developers.cjdropshipping.com/api2.0/v1/product/list');
+   url.search=new URLSearchParams({productNameEn:keyword,pageNum:'1',pageSize:'10'});
+   const response=await fetch(url,{headers:{'CJ-Access-Token':token,Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+   const result=await response.json();
+   if(!response.ok||result.code!==200||result.result!==true){console.log('CJ discovery',name,'failed',response.status,Number.isInteger(result.code)?result.code:'unknown');continue;}
+   const rows=result.data?.list;
+   if(!Array.isArray(rows)){console.log('CJ discovery',name,'unexpected response shape');continue;}
+   const candidates=rows.slice(0,10).map(p=>({pid:p.pid,sku:p.productSku,name:String(p.productNameEn??'').slice(0,180),price:p.sellPrice}));
+   console.log('CJ discovery',name,JSON.stringify(candidates));
+  }catch{console.log('CJ discovery',name,'unavailable');}
+ }
 }
 void verifyCJ();
 const server=http.createServer((req,res)=>{
